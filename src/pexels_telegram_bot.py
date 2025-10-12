@@ -49,7 +49,7 @@ async def handle_search(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await msg.edit_text("Xatolik yuz berdi.")
 
 def main():
-    app = ApplicationBuilder().token(8087672377:AAFMw9yto-iA6bX9wFqyGaBXtKpCmRQusAA).build()
+    app = ApplicationBuilder().token("8087672377:AAFMw9yto-iA6bX9wFqyGaBXtKpCmRQusAA").build()
     app.add_handler(CommandHandler("start", start))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_search))
     app.run_polling()
