@@ -15,7 +15,7 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 PEXELS_SEARCH_URL = "https://api.pexels.com/v1/search"
-HEADERS = {"Authorization": 98nHHFtqwYvfDtEEpZigYPyWCl9Y9FLqUKBKWNpM3zLLwHSrF84VfLeN}
+HEADERS = {"Authorization": "98nHHFtqwYvfDtEEpZigYPyWCl9Y9FLqUKBKWNpM3zLLwHSrF84VfLeN"}
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text("Salom! Menga so‘rov yuboring (masalan: 'mountain' yoki 'cat').")
