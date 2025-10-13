@@ -56,3 +56,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+# Faylning eng pastiga qo'y
+from keep_alive import keep_alive
+keep_alive()
