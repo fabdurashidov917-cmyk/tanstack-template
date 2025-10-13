@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 # .env faylni yuklash (faqat lokal ishga tushirish uchun)
 load_dotenv()
 
-TELEGRAM_TOKEN = os.getenv("8087672377:AAFMw9yto-iA6bX9wFqyGaBXtKpCmRQusAA")
+TELEGRAM_TOKEN = os.getenv("8087672377:AAGI2oMrp16P3iMflc0e1rUkETZNc-uFwf0")
 PEXELS_API_KEY = os.getenv("98nHHFtqwYvfDtEEpZigYPyWCl9Y9FLqUKBKWNpM3zLLwHSrF84VfLeN")
 
 logging.basicConfig(level=logging.INFO)
@@ -49,7 +49,7 @@ async def handle_search(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await msg.edit_text("Xatolik yuz berdi.")
 
 def main():
-    app = ApplicationBuilder().token("8087672377:AAFMw9yto-iA6bX9wFqyGaBXtKpCmRQusAA").build()
+    app = ApplicationBuilder().token("8087672377:AAGI2oMrp16P3iMflc0e1rUkETZNc-uFwf0").build()
     app.add_handler(CommandHandler("start", start))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_search))
     app.run_polling()
