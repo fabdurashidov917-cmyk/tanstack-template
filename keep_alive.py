@@ -3,7 +3,7 @@ import threading
 import time
 import requests
 
-app = Flask('')
+app = Flask(__name__)
 
 @app.route('/')
 def home():
@@ -14,13 +14,14 @@ def run():
 
 def ping():
     while True:
-        time.sleep(600)  # har 10 daqiqada ping yuboradi
+        time.sleep(600)
         try:
-            requests.get("https://pexels-bot-zvtj.onrender.com")  # BU YERGA O‘Z URL’INGNI QO‘Y
+            requests.get("https://pexels-bot-zvtj.onrender.com")
         except:
             pass
 
-threading.Thread(target=run).start()
-threading.Thread(target=ping).start()
+def keep_alive():
+    threading.Thread(target=run).start()
+    threading.Thread(target=ping).start()
 
 
