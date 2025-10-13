@@ -2,7 +2,7 @@ import time
 import requests
 
 # Render’da deploy qilingan Web Service URL’ingni shu yerga yoz
-BOT_URL = "https://dashboard.render.com/web/srv-d3lubc9r0fns73eaocog"  
+BOT_URL = "https://pexels-bot-zvtj.onrender.com"  
 
 while True:
     try:
