@@ -8,14 +8,14 @@ from keep_alive import keep_alive
 
 load_dotenv()
 
-TELEGRAM_TOKEN = os.getenv("8087672377:AAGI2oMrp16P3iMflc0e1rUkETZNc-uFwf0")
-PEXELS_API_KEY = os.getenv("98nHHFtqwYvfDtEEpZigYPyWCl9Y9FLqUKBKWNpM3zLLwHSrF84VfLeN")
+TELEGRAM_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
+PEXELS_API_KEY = os.getenv("PEXELS_API_KEY")
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 PEXELS_SEARCH_URL = "https://api.pexels.com/v1/search"
-HEADERS = {"Authorization": 98nHHFtqwYvfDtEEpZigYPyWCl9Y9FLqUKBKWNpM3zLLwHSrF84VfLeN}
+HEADERS = {"Authorization": PEXELS_API_KEY}
 
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -52,7 +52,7 @@ async def handle_search(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 
 def main():
-    app = ApplicationBuilder().token(8087672377:AAGI2oMrp16P3iMflc0e1rUkETZNc-uFwf0).build()
+    app = ApplicationBuilder().token(TELEGRAM_TOKEN).build()
     app.add_handler(CommandHandler("start", start))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_search))
     app.run_polling()
