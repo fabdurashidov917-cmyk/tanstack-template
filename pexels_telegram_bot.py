@@ -1,31 +1,45 @@
 import os
+# pexels_telegram_bot.py
+
+import os
 import logging
 import requests
 from telegram import Update
 from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, filters, ContextTypes
 from dotenv import load_dotenv
 
-# .env faylni yuklash (faqat lokal ishga tushirish uchun)
+# .env faylni yuklash
 load_dotenv()
 
-TELEGRAM_TOKEN = os.getenv("8087672377:AAGI2oMrp16P3iMflc0e1rUkETZNc-uFwf0")
-PEXELS_API_KEY = os.getenv("98nHHFtqwYvfDtEEpZigYPyWCl9Y9FLqUKBKWNpM3zLLwHSrF84VfLeN")
+# Bot va Pexels tokenlarini .env fayldan olish
+TELEGRAM_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
+PEXELS_API_KEY = os.getenv("PEXELS_API_KEY")
 
+# Logging sozlamalari
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
+# Pexels API
 PEXELS_SEARCH_URL = "https://api.pexels.com/v1/search"
-HEADERS = {"Authorization": "98nHHFtqwYvfDtEEpZigYPyWCl9Y9FLqUKBKWNpM3zLLwHSrF84VfLeN"}
+HEADERS = {"Authorization": PEXELS_API_KEY}
 
+
+# /start komandasi
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await update.message.reply_text("Salom! Menga so‘rov yuboring (masalan: 'mountain' yoki 'cat').")
+    await update.message.reply_text(
+        "Salom! Menga so‘rov yuboring (masalan: 'mountain' yoki 'cat')."
+    )
 
+
+# Pexels qidiruv funksiyasi
 def search_pexels(query: str, per_page: int = 3):
     params = {"query": query, "per_page": per_page}
     resp = requests.get(PEXELS_SEARCH_URL, headers=HEADERS, params=params)
     resp.raise_for_status()
     return resp.json()
 
+
+# Foydalanuvchi yuborgan so‘rovni qayta ishlash
 async def handle_search(update: Update, context: ContextTypes.DEFAULT_TYPE):
     q = update.message.text.strip()
     msg = await update.message.reply_text(f"🔍 Qidirilmoqda: {q}")
@@ -48,14 +62,18 @@ async def handle_search(update: Update, context: ContextTypes.DEFAULT_TYPE):
         logger.exception(e)
         await msg.edit_text("Xatolik yuz berdi.")
 
+
+# Asosiy funksiya
 def main():
-    app = ApplicationBuilder().token("8087672377:AAGI2oMrp16P3iMflc0e1rUkETZNc-uFwf0").build()
+    app = ApplicationBuilder().token(TELEGRAM_TOKEN).build()
     app.add_handler(CommandHandler("start", start))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_search))
     app.run_polling()
 
+
 if __name__ == "__main__":
     main()
-# Faylning eng pastiga qo'y
-from keep_alive import keep_alive
-keep_alive()
+
+    # Keep-alive
+    from keep_alive import keep_alive
+    keep_alive()
